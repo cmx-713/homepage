@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>获奖展示 · 智学英语 Hub</title>
+  <meta name="description" content="陈老师在教学竞赛、课程思政、数字化与 AI 赋能、翻译技术等方面的获奖与荣誉精选展示。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="about-hero" style="padding-bottom:36px">
+    <div class="container reveal">
+      <div class="eyebrow">获奖展示</div>
+      <h1 class="name" style="font-size:clamp(34px,5vw,52px)">高光时刻</h1>
+      <p class="tag-line">把这些年教学与探索里，最有代表性的几枚勋章挑出来给你看。</p>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:40px">
+    <div class="container" id="awards-root">加载中…</div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script>
+    (function () {
+      var MEDAL =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="12" cy="9" r="5.5"/>' +
+        '<path d="M8.8 13.8 7 21l5-2.6L17 21l-1.8-7.2"/></svg>';
+
+      /* 取国家级高光，凑满 6 面（不足则从其余国家级补） */
+      var picks = AWARDS.filter(function (x) { return x.highlight && x.level === "全国"; });
+      if (picks.length < 6) {
+        var pool = AWARDS.filter(function (x) { return x.level === "全国" && picks.indexOf(x) < 0; });
+        picks = picks.concat(pool).slice(0, 6);
+      }
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* —— 高光区：荣誉星球 v2（真 3D 投影 · 节点标签 · 前半球高亮 · 大气辉光 · 荣誉弧线） —— */
+      var hlHtml;
+      if (reduced) {
+        hlHtml = '<div class="highlights" style="grid-template-columns:repeat(' + Math.min(picks.length, 3) + ',1fr)">' +
+          picks.map(function (h, i) {
+            return '<div class="hl reveal" style="--d:' + (i * 0.06).toFixed(2) + 's"><span class="medal">' + MEDAL + "</span>" +
+              '<div class="yr">' + h.year + "</div><h4>" + h.title + "</h4></div>";
+          }).join("") + "</div>";
+      } else {
+        var RING_T = [
+          "rotateX(90deg)",
+          "rotateY(0deg)", "rotateY(45deg)", "rotateY(90deg)", "rotateY(135deg)",
+          "translateY(-58px) rotateX(90deg) scale(0.92)",
+          "translateY(58px) rotateX(90deg) scale(0.92)"
+        ];
+        var ringsHtml = RING_T.map(function (t, i) {
+          return '<div class="globe-ring' + (i === 0 ? " eq" : "") + '" style="transform:' + t + '"></div>';
+        }).join("");
+        hlHtml =
+          '<div class="hl-clip"><div class="globe-stage reveal" id="hl-stage">' +
+          '<div class="atmos"></div>' +
+          '<svg class="hl-links" id="hl-links"></svg>' +
+          '<div class="sphere"></div>' +
+          '<div class="orbit" id="hl-orbit">' + ringsHtml + '</div>' +
+          '<div class="dots" id="hl-dots"></div>' +
+          '<div class="labels" id="hl-labels"></div>' +
+          '</div>' +
+          '<div class="globe-cap reveal" id="hl-cap"></div></div>' +
+          '<p class="hl-hint reveal">拖拽旋转 · 悬停暂停 · 点击光点聚焦</p>';
+      }
+
+      var groupsHtml = AWARD_GROUP_ORDER.map(function (g) {
+        var items = AWARDS.filter(function (x) { return x.group === g && !x.highlight; });
+        if (!items.length) return "";
+        var showLv = g !== "社会服务与荣誉";
+        var list = items.map(function (x) {
+          var nat = x.level === "全国" ? " nat" : "";
+          var lv = showLv ? '<span class="lv' + nat + '">' + x.level + "</span>" : "";
+          return '<div class="award-row"><span class="yr">' + x.year + "</span>" +
+            '<span class="t">' + x.title + "</span>" + lv + "</div>";
+        }).join("");
+        var chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+        return '<div class="award-group reveal"><button class="gt" type="button" aria-expanded="false">' +
+          "<span>" + g + "</span>" +
+          '<span class="badge">' + items.length + "</span>" +
+          chev +
+          "</button>" +
+          '<div class="award-list"><div class="award-list-inner">' + list + "</div></div></div>";
+      }).join("");
+
+      document.getElementById("awards-root").innerHTML =
+        hlHtml +
+        '<div class="section-title reveal"><div><div class="eyebrow">全部荣誉</div><h2>按主题分组</h2></div>' +
+        '<span class="muted">共 ' + AWARDS.length + " 项</span></div>" + groupsHtml;
+
+      /* —— 获奖分组折叠（点击展开 / 收起） —— */
+      document.querySelectorAll(".award-group .gt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var grp = btn.closest(".award-group");
+          var open = grp.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+
+      /* —— 荣誉星球 v2 驱动：真 3D 投影 / 节点标签 / 前半球高亮 / 大气辉光 / 荣誉弧线 —— */
+      var stage = document.getElementById("hl-stage");
+      if (!stage) return;
+      var orbit = document.getElementById("hl-orbit");
+      var cap = document.getElementById("hl-cap");
+      var dotsLayer = document.getElementById("hl-dots");
+      var labelsLayer = document.getElementById("hl-labels");
+      var linksSvg = document.getElementById("hl-links");
+
+      var R = 150, PERSP = 1000;
+      /* 在球面上均匀取 N 个点的单位向量（斐波那契球） */
+      function fib(n) {
+        var arr = [], off = 2 / n, inc = Math.PI * (3 - Math.sqrt(5));
+        for (var i = 0; i < n; i++) {
+          var y = i * off - 1 + off / 2;
+          var r = Math.sqrt(Math.max(0, 1 - y * y));
+          var phi = i * inc;
+          arr.push([Math.cos(phi) * r, y, Math.sin(phi) * r]);
+        }
+        return arr;
+      }
+      var AW = picks.map(function (h, i) {
+        return { v: fib(picks.length)[i], nm: h.short || h.title, full: h.title, lv: h.level, yr: h.year };
+      });
+
+      /* 创建节点与标签 */
+      var dotEls = [], labelEls = [];
+      AW.forEach(function (a, i) {
+        var d = document.createElement("button");
+        d.className = "dot";
+        d.setAttribute("aria-label", a.full);
+        d.innerHTML = '<span class="ripple"></span><span class="dot-core"></span>';
+        d.addEventListener("click", function (e) { e.stopPropagation(); focusNode(i); });
+        dotsLayer.appendChild(d); dotEls.push(d);
+
+        var l = document.createElement("div");
+        l.className = "label";
+        l.innerHTML = a.nm + '<span class="ly">' + a.yr + "</span>";
+        labelsLayer.appendChild(l); labelEls.push(l);
+      });
+
+      var cx0 = 0, cy0 = 0;
+      function measure() { var r = stage.getBoundingClientRect(); cx0 = r.width / 2; cy0 = r.height / 2; }
+      measure(); window.addEventListener("resize", measure);
+
+      function rot(v, rx, ry) {
+        var ay = ry * Math.PI / 180, ax = rx * Math.PI / 180;
+        var cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+        var x = v[0] * cy - v[2] * sy;
+        var z = v[0] * sy + v[2] * cy;
+        var y = v[1];
+        var y2 = y * cx - z * sx;
+        var z2 = y * sx + z * cx;
+        return [x, y2, z2];
+      }
+
+      var rx = -14, ry = -22, dragging = false, lastX = 0, lastY = 0, vy = 0, vx = 0, hover = false, auto = !reduced;
+
+      function place() {
+        orbit.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+        var fronts = [];
+        AW.forEach(function (a, i) {
+          var p = rot(a.v, rx, ry);
+          var x = p[0], y = p[1], z = p[2];
+          var pf = PERSP / (PERSP - z * R);
+          var sx = cx0 + x * R * pf, sy = cy0 - y * R * pf;
+          var s = 0.6 + 0.55 * ((z + 1) / 2) * pf;
+          var op = z > 0 ? 0.4 + 0.6 * z : 0.12 + 0.22 * ((z + 1) / 2);
+          dotEls[i].style.transform = "translate(" + sx + "px," + sy + "px) translate(-50%,-50%) scale(" + s.toFixed(3) + ")";
+          dotEls[i].style.opacity = op.toFixed(2);
+          dotEls[i].style.zIndex = Math.round((z + 1) * 100);
+          var isFront = z > 0.12;
+          dotEls[i].classList.toggle("front", isFront);
+          if (isFront) fronts.push({ i: i, x: sx, y: sy, z: z });
+          var lab = labelEls[i];
+          if (z > 0.04) {
+            var len = Math.hypot(x, -y) || 1, ox = x / len, oy = -y / len, off = 46;
+            lab.style.opacity = (z > 0.2 ? 1 : 0.5).toFixed(2);
+            lab.style.transform = "translate(" + (sx + ox * off) + "px," + (sy + oy * off) + "px) translate(-50%,-50%)";
+            lab.style.zIndex = Math.round((z + 1) * 100) + 5;
+          } else { lab.style.opacity = "0"; }
+        });
+        if (fronts.length) {
+          fronts.sort(function (p, q) { return q.z - p.z; });
+          var f = fronts[0], a = AW[f.i];
+          cap.innerHTML = '<span class="yr">' + a.yr + '</span><span class="t">' + a.full + "</span>";
+          drawLinks(fronts);
+        } else { linksSvg.innerHTML = ""; }
+      }
+      function drawLinks(fronts) {
+        if (fronts.length < 2) { linksSvg.innerHTML = ""; return; }
+        fronts.sort(function (p, q) { return p.x - q.x; });
+        var dpath = "";
+        for (var i = 0; i < fronts.length - 1; i++) {
+          var a = fronts[i], b = fronts[i + 1];
+          var mx = (a.x + b.x) / 2, my = Math.min(a.y, b.y) - 28;
+          dpath += "M" + a.x.toFixed(1) + "," + a.y.toFixed(1) + " Q" + mx.toFixed(1) + "," + my.toFixed(1) + " " + b.x.toFixed(1) + "," + b.y.toFixed(1) + " ";
+        }
+        linksSvg.setAttribute("viewBox", "0 0 " + (cx0 * 2) + " " + (cy0 * 2));
+        linksSvg.innerHTML = '<path d="' + dpath + '" fill="none" stroke="rgba(0,113,227,.28)" stroke-width="1" stroke-dasharray="5 4"/>';
+      }
+      function focusNode(i) {
+        var v = AW[i].v;
+        ry = Math.atan2(v[0], v[2]) * 180 / Math.PI;
+        rx = -Math.asin(v[1]) * 180 / Math.PI;
+        place();
+      }
+      function frame() {
+        if (auto && !hover && !dragging) { ry -= 0.22; }
+        else if (!dragging && (Math.abs(vy) > 0.02 || Math.abs(vx) > 0.02)) {
+          ry += vy; rx += vx; vx *= 0.95; vy *= 0.95; rx = Math.max(-85, Math.min(85, rx));
+        }
+        place();
+        requestAnimationFrame(frame);
+      }
+      stage.addEventListener("mouseenter", function () { hover = true; });
+      stage.addEventListener("mouseleave", function () { hover = false; });
+      stage.addEventListener("pointerdown", function (e) {
+        dragging = true; lastX = e.clientX; lastY = e.clientY; vy = 0; vx = 0;
+        stage.classList.add("dragging");
+        stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        ry += dx * 0.4; rx -= dy * 0.3; rx = Math.max(-85, Math.min(85, rx));
+        vy = dx * 0.12; vx = -dy * 0.1;
+      });
+      function endDrag() { dragging = false; stage.classList.remove("dragging"); }
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+
+      measure(); place();
+      if (!reduced) requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

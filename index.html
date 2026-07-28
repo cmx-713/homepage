@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智学英语 Hub · AI 辅助外语学习工具广场</title>
+  <meta name="description" content="陈老师用 vibe coding 开发的 AI 辅助外语学习工具集合：词语接龙、阅读助手、口语陪练、语法/听力/写作/词汇训练，帮助学生高效学英语。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">AI 辅助外语学习 · 个人作品集</span>
+      <h1>把英语，练到位。</h1>
+      <p class="lead">这里集合了我开发的外语学习智能体。打开就能用，陪你把听、说、读、写、练，一点点变扎实。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tools">开始探索工具</a>
+        <a class="btn btn-ghost" href="about.html">了解陈老师</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>9</b> 个工具</span>
+        <span><b>7</b> 类练习</span>
+        <span>网页即用 · 免安装</span>
+      </div>
+      <div class="hero-visual" id="hero-visual"></div>
+    </div>
+  </header>
+
+  <main class="section" id="tools">
+    <div class="container">
+      <div class="section-title reveal">
+        <div>
+          <div class="eyebrow">工具广场</div>
+          <h2>挑一个，开始练习</h2>
+        </div>
+        <span class="muted" id="tool-count"></span>
+      </div>
+
+      <div class="tools-bar reveal">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+          <input id="search" type="search" placeholder="搜索工具，如「口语」「写作」「词汇」…" aria-label="搜索工具" />
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+
+      <div class="tool-grid" id="tool-grid"></div>
+    </div>
+  </main>
+
+  <section class="section-tight" style="background:var(--bg-soft)">
+    <div class="container" style="text-align:center">
+      <div class="reveal">
+        <div class="eyebrow">想找人聊聊？</div>
+        <h2 style="font-size:clamp(26px,4vw,38px)">无论是学生、同行，还是教研圈的朋友</h2>
+        <p class="muted" style="max-width:560px;margin:14px auto 26px">欢迎就工具建议、AI 外语教学、或合作想法，给我留言。</p>
+        <a class="btn btn-primary" href="contact.html">联系陈老师</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/home.js"></script>
+  <script>
+    document.getElementById("tool-count").textContent = TOOLS.length + " 个工具 · 覆盖 7 类练习";
+    (function () {
+      var pick = ["word-chain", "cet-spoken", "adaptive-writing", "listening"];
+      var v = document.getElementById("hero-visual");
+      v.innerHTML = pick.map(function (id) {
+        var t = TOOLS.find(function (x) { return x.id === id; });
+        return '<div class="mini"><div class="ic">' + (ICON[t.category] || "") + "</div>" +
+          '<div class="t">' + t.name + "</div><div class=\"s\">" + t.category + "</div></div>";
+      }).join("");
+    })();
+  </script>
+</body>
+</html>

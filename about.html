@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于我 · 智学英语 Hub</title>
+  <meta name="description" content="陈老师，副教授，主讲大学英语与口译；研究方向为 AI 赋能外语教学。这里快速呈现我的背景、核心能力与个人特点。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="about-hero">
+    <div class="container reveal">
+      <img class="avatar" src="assets/images/avatar.png" alt="陈老师" />
+      <h1 class="name">陈老师</h1>
+      <p class="tag-line">用 AI 工具，让每一个学生的外语学习更高效、也更有趣。</p>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container" id="about-root">加载中…</div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script>
+    (function () {
+      var a = ABOUT;
+      var S = function (p) {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>";
+      };
+      var capIcons = [
+        S('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/>'),
+        S('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/>'),
+        S('<path d="M3 21l7-3 4 3 7-3v-3l-7 3-4-3-7 3z"/><path d="M10 8l4 3"/>'),
+        S('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>')
+      ];
+      var traitIcons = [
+        S('<path d="m8 8 8 8M16 8l-8 8"/><path d="m9 4 3 3-3 3M15 4l3 3-3 3M9 16l3 3-3 3M15 16l3 3-3 3"/>'),
+        S('<path d="M20 7 9 18l-5-5"/>'),
+        S('<circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="m8.2 11 6.6-4M8.2 13l6.6 4"/>')
+      ];
+
+      var bg = a.background.map(function (b) {
+        return '<div class="row"><span class="k">' + b.k + "</span><span class=\"v\">" + b.v + "</span></div>";
+      }).join("");
+
+      var caps = a.capabilities.map(function (c, i) {
+        return '<div class="cap reveal" style="--d:' + (i * 0.05).toFixed(2) + 's"><div class="ci">' + capIcons[i] + "</div><h4>" + c.t + "</h4><p>" + c.d + "</p></div>";
+      }).join("");
+
+      var traits = a.traits.map(function (t, i) {
+        return '<div class="trait reveal" style="--d:' + (i * 0.06).toFixed(2) + 's"><span class="e">' + traitIcons[i] + "</span><span>" + t.t + "</span></div>";
+      }).join("");
+
+      document.getElementById("about-root").innerHTML =
+        '<div class="about-meta reveal">' + bg + "</div>" +
+
+        '<div class="section-title reveal" style="margin-top:64px"><div><div class="eyebrow">核心能力</div><h2>我能做什么</h2></div></div>' +
+        '<div class="cap-grid">' + caps + "</div>" +
+
+        '<div class="section-title reveal" style="margin-top:72px"><div><div class="eyebrow">个人特点</div><h2>一点不一样的地方</h2></div></div>' +
+        '<div class="traits">' + traits + "</div>" +
+        '<p class="motto reveal">' + a.motto + "</p>";
+    })();
+  </script>
+</body>
+</html>

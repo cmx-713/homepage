@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>联系留言 · 智学英语 Hub</title>
+  <meta name="description" content="联系陈老师：邮箱直达或留言表单。欢迎学生、同行教师与教研圈朋友交流 AI 外语教学。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <header class="about-hero" style="padding-bottom:30px">
+    <div class="container reveal">
+      <div class="eyebrow">联系留言</div>
+      <h1 class="name" style="font-size:clamp(34px,5vw,52px)">聊聊外语学习或 AI 教学</h1>
+      <p class="tag-line">学生、同行教师、教研圈的朋友，都欢迎来交流。</p>
+    </div>
+  </header>
+
+  <main class="section" style="padding-top:36px">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="panel reveal">
+          <form id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="c-name">称呼 *</label>
+              <input id="c-name" name="name" type="text" placeholder="怎么称呼你" required />
+            </div>
+            <div class="form-row">
+              <label for="c-email">邮箱 *</label>
+              <input id="c-email" name="email" type="email" placeholder="name@example.com" required />
+            </div>
+            <div class="form-row">
+              <label for="c-msg">留言 *</label>
+              <textarea id="c-msg" name="msg" placeholder="想交流的内容、工具建议或合作想法…" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">发送留言</button>
+            <p class="form-note" id="form-feedback" style="margin-top:12px"></p>
+            <p class="form-note">* 当前为前端演示，留言不会真正发送；后续接入后端或表单服务。</p>
+          </form>
+        </div>
+        <aside class="contact-aside reveal">
+          <div class="panel">
+            <h3><span class="dot"></span>直接联系</h3>
+            <p>更紧急或更正式的事，欢迎直接邮件：</p>
+            <p><a class="mail" href="mailto:chenlaoshi@example.com">chenlaoshi@example.com</a></p>
+            <p class="muted" style="font-size:14px">也欢迎同行教师交流 AIGC / AI 外语教学实践经验。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById("contact-form");
+      var fb = document.getElementById("form-feedback");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = form.name.value.trim();
+        var email = form.email.value.trim();
+        var msg = form.msg.value.trim();
+        if (!name || !email || !msg) {
+          fb.style.color = "#e0533b";
+          fb.textContent = "请填写称呼、邮箱和留言后再发送。";
+          return;
+        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          fb.style.color = "#e0533b";
+          fb.textContent = "邮箱格式好像不太对，检查一下？";
+          return;
+        }
+        fb.style.color = "var(--blue-700)";
+        fb.textContent = "已收到，谢谢 " + name + "！这是演示站点，正式版会真的把留言发到我的邮箱。";
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
